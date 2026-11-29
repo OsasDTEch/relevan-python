@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## Unreleased
+
+- Each request sends `User-Agent: relevan-python/<version>` instead of the
+  httpx default. Pass `Client(user_agent="...")` or the same argument to
+  `AsyncClient` to send another value.
+
 ## 0.2.0 - 2026-11-19
 
 - Each request sends `X-Relevan-Integration: python/<version>`, so Relevan can

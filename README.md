@@ -93,6 +93,9 @@ The value is `<name>/<version>` in lower-case letters, digits, `.`, `_`, `-`
 (and `+` in the version), at most 64 characters. The API ignores a value in
 another form. It is a label, not a credential.
 
+Each request also sends `User-Agent: relevan-python/<version>`. Pass
+`Client(user_agent="my-app/1.0")` to send another value.
+
 ## Rate limits
 
 Relevan enforces per-organization rate limits. On a `429`, the client
