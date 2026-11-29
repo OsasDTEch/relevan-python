@@ -7,6 +7,7 @@ from ._generated.client import AuthenticatedClient
 from ._integration import INTEGRATION_HEADER, resolve_integration
 from ._rate_limit import DEFAULT_MAX_RETRIES, RetryingAsyncTransport
 from ._unwrap import raise_for_error_status_async
+from ._user_agent import resolve_user_agent
 from .resources.beta import AsyncBeta
 from .resources.documents import AsyncDocuments
 from .resources.indexes import AsyncIndexes
@@ -35,6 +36,8 @@ class AsyncClient:
             sends, as `<name>/<version>`. Defaults to `python/<version>`. A
             library built on this client passes its own name, for example
             `"hermes/0.1.0"`, so Relevan counts its traffic apart.
+        user_agent: The `User-Agent` header that every request sends.
+            Defaults to `relevan-python/<version>`.
 
     Example:
         >>> async with AsyncClient() as client:
@@ -50,6 +53,7 @@ class AsyncClient:
         timeout: float = DEFAULT_TIMEOUT,
         max_retries: int = DEFAULT_MAX_RETRIES,
         integration: str | None = None,
+        user_agent: str | None = None,
     ) -> None:
         self._api_key = resolve_api_key(api_key)
         self._base_url = base_url
@@ -67,6 +71,7 @@ class AsyncClient:
                 headers={
                     "x-api-key": self._api_key,
                     INTEGRATION_HEADER: resolve_integration(integration),
+                    "User-Agent": resolve_user_agent(user_agent),
                 },
                 timeout=timeout,
                 transport=RetryingAsyncTransport(
