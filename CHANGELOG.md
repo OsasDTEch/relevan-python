@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented in this file.
 
-## Unreleased
+## 0.2.1 - 2026-11-29
 
 - Each request sends `User-Agent: relevan-python/<version>` instead of the
   httpx default. Pass `Client(user_agent="...")` or the same argument to
