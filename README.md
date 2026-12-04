@@ -57,6 +57,11 @@ client.beta.send_feedback(
 Pass `source="eval"` on feedback from a test suite or benchmark run, so it
 stays apart from real traffic.
 
+Send feedback with the `query_id` of the search that returned the result. The
+API rejects a `query_id` that is unknown, older than 7 days, or from another
+index, and an `object_id` that the search did not return, with a 400, and
+`send_feedback` raises `RelevanAPIError`. A `conversion` is not checked.
+
 Before you filter a search, `client.search.filter_values(org.id, "products")`
 lists the values each filterable field holds. `client.usage.get(org.id)` shows
 where the organization stands against its plan's storage cap.

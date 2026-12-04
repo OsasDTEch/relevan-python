@@ -113,6 +113,17 @@ class Beta:
         `"llm_judgment"`. The API accepts one `search_judgment` per
         `query_id`; a second one gets a 409.
 
+        A `query_id` must come from a search on the same index in the last 7
+        days, and the feedback must be about the results of that search:
+        `object_id` and each `results[].object_id` must be the id of a result
+        that the search returned. Otherwise the API returns 400, records
+        nothing, and this method raises `RelevanAPIError`. When the API cannot
+        check the `query_id`, it accepts the feedback. A rejected
+        `search_judgment` does not use up its `query_id`, so you can correct
+        it and send it again. A `"conversion"` is never rejected for these
+        reasons, because it can come weeks after the search or cover the
+        results of several searches.
+
         Args:
             org_id: The organization's id or slug.
             index_name: The index's URL-safe name.

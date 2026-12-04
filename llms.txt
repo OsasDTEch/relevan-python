@@ -15,6 +15,7 @@
 - `Client()` / `AsyncClient()` read `RELEVAN_API_KEY` from the environment; pass `api_key=` to override.
 - Call `client.organizations.list()` once to resolve `orgId` before calling any other method.
 - `client.search.search(...)` returns `search_context.query_id` — pass it to `client.beta.send_feedback(...)` after acting on a result. Relevan trains the ranking of the index from this feedback.
+- Send each feedback with the `query_id` of the search that returned its `object_id`. An unknown or expired `query_id`, a `query_id` from another index, or a result that the search did not return gets a 400 (`RelevanAPIError`), except on a `conversion`.
 - `client.usage.get(org_id)` gives the plan's storage cap and the storage that remains. Read it before a large upload.
 - A library built on this client passes its own name: `Client(integration="<name>/<version>")`. The default is `python/<version>`.
 - Anything under `client.beta` may change without notice; each call emits a `RelevanBetaWarning`.
