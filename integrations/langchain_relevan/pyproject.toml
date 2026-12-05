@@ -1,0 +1,21 @@
+[project]
+name = "langchain-relevan"
+version = "0.1.0"
+description = "LangChain retriever for Relevan search, with feedback built in"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [
+    { name = "Omons Wisdom" },
+]
+dependencies = [
+    "relevan>=0.2.1,<0.3",
+    "langchain-core>=0.3,<2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "integration: needs RELEVAN_API_KEY and network",
+]

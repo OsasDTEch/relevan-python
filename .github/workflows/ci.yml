@@ -39,6 +39,22 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: uv run --no-project --with ../.. --with pytest --with respx pytest
 
+  langchain-integration:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    defaults:
+      run:
+        working-directory: integrations/langchain_relevan
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: uv run --no-project --with ../.. --with langchain-core --with pytest --with pytest-asyncio pytest
+
   package:
     runs-on: ubuntu-latest
     steps:

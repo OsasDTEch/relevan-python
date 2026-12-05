@@ -132,6 +132,11 @@ has its own README and its own dependencies.
 
 - [`integrations/hermes_relevan`](integrations/hermes_relevan): a memory
   provider for Hermes Agent, with feedback on the results each reply used.
+- [`integrations/langchain_relevan`](integrations/langchain_relevan): a
+  LangChain `BaseRetriever` for Relevan search, with the feedback loop built
+  in. Install with `pip install relevan[langchain]` and import from
+  `relevan.integrations.langchain`. Maintained by
+  [Omons Wisdom](https://github.com/OsasDTEch).
 
 ## Regenerating the client
 

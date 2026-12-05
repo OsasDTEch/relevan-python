@@ -40,6 +40,9 @@ dev = [
     "pytest-asyncio>=0.24",
     "respx>=0.21",
 ]
+langchain = [
+    "langchain-core>=0.3,<2",
+]
 
 [build-system]
 requires = ["hatchling>=1.27"]
