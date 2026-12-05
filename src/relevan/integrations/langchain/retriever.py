@@ -157,7 +157,8 @@ class RelevanRetriever(BaseRetriever):
     def _org_from_list(self, orgs: list[Any]) -> str:
         if not orgs:
             raise ValueError("This Relevan API key has no organizations.")
-        return orgs[0].id
+        result: str = orgs[0].id
+        return result
 
     def _get_org_id(self) -> str:
         if self.org_id:
