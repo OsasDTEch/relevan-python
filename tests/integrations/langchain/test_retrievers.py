@@ -11,7 +11,6 @@ from langchain_core.documents import Document
 from relevan.integrations.langchain import RelevanRetriever
 from relevan.integrations.langchain import retriever as mod
 
-
 # ---------- fakes ----------
 
 
@@ -100,7 +99,11 @@ def test_title_and_raw_fields_in_metadata(recorded_search: Any) -> None:
     doc = retriever.invoke("q")[1]
     assert doc.metadata["title"] == "lenka 27 '' wide velvet wingback chair"
     assert set(doc.metadata["fields"]) == {
-        "name", "category", "features", "description", "product_class"
+        "name",
+        "category",
+        "features",
+        "description",
+        "product_class",
     }
 
 
@@ -113,14 +116,16 @@ def test_page_content_puts_title_field_first(recorded_search: Any) -> None:
     lines = content.split("\n")
     assert lines[0].startswith("name: adjustable 360 degree swivel velvet desk chair")
     assert {line.split(":", 1)[0] for line in lines} == {
-        "name", "category", "features", "description", "product_class"
+        "name",
+        "category",
+        "features",
+        "description",
+        "product_class",
     }
 
 
 def test_content_fields_limits_and_orders_page_content(recorded_search: Any) -> None:
-    retriever, _ = make(
-        recorded_search, content_fields=["description", "name", "not_a_field"]
-    )
+    retriever, _ = make(recorded_search, content_fields=["description", "name", "not_a_field"])
     content = retriever.invoke("q")[2].page_content
     lines = content.split("\n")
     assert len(lines) == 2

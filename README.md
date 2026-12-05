@@ -132,11 +132,11 @@ has its own README and its own dependencies.
 
 - [`integrations/hermes_relevan`](integrations/hermes_relevan): a memory
   provider for Hermes Agent, with feedback on the results each reply used.
-- [`integrations/langchain_relevan`](integrations/langchain_relevan): a
-  LangChain `BaseRetriever` for Relevan search, with the feedback loop built
-  in. Install with `pip install "relevan[langchain]"` and import from
-  `relevan.integrations.langchain`. Maintained by
-  [Omons Wisdom](https://github.com/OsasDTEch).
+- `relevan.integrations.langchain`: a LangChain `BaseRetriever` for Relevan
+  search, with the feedback loop built in. Install with
+  `pip install "relevan[langchain]"`. Maintained by
+  [Omons Wisdom](https://github.com/OsasDTEch). See the
+  [LangChain section](#langchain) below.
 
 ### LangChain
 
@@ -156,6 +156,7 @@ for doc in docs:
 
 # Compose with any LangChain runnable.
 from langchain_core.runnables import RunnableLambda
+
 chain = retriever | RunnableLambda(lambda docs: "\n\n".join(d.page_content for d in docs))
 
 # Close the feedback loop.
@@ -164,8 +165,8 @@ retriever.send_search_judgment(docs, [2, 1, 0], source="eval")
 ```
 
 Every `Document` carries Relevan's score, explanation and the ids
-feedback needs. See [`integrations/langchain_relevan/README.md`](integrations/langchain_relevan/README.md)
-for the full API including async, filters and graded judgments.
+feedback needs: `id`, `position`, `query_id`, `session_id`, `index`, `org_id`,
+`score`, `explanation`, `matched_fields`, `matched_terms`, `fields`.
 
 ## Regenerating the client
 

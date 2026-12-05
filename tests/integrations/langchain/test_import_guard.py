@@ -6,10 +6,10 @@ from __future__ import annotations
 import importlib
 import sys
 
+import pytest
 
-def test_missing_langchain_core_gives_clear_error(monkeypatch: "pytest.MonkeyPatch") -> None:
-    import pytest  # local import so the type hint in the signature works
 
+def test_missing_langchain_core_gives_clear_error(monkeypatch: pytest.MonkeyPatch) -> None:
     # Remove any already-imported langchain_core modules from sys.modules,
     # then block the import by injecting None as a sentinel.
     for key in list(sys.modules):

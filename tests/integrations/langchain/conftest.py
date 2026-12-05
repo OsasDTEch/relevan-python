@@ -19,7 +19,5 @@ def recorded_search() -> Any:
     """
     from relevan._generated.models.search_result import SearchResult
 
-    data = json.loads(
-        (FIXTURES / "search_wands_turquoise_velvet_chair.json").read_text("utf-8")
-    )
+    data = json.loads((FIXTURES / "search_wands_turquoise_velvet_chair.json").read_text("utf-8"))
     return SearchResult.from_dict(data)

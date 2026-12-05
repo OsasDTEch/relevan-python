@@ -168,18 +168,14 @@ def test_search_judgment_with_list_of_grades(setup: Any) -> None:
         {"object_id": "p1604", "grade": 2, "position": 1},
         {"object_id": "p29651", "grade": 2, "position": 2},
     ]
-    body = assert_sdk_accepts(
-        {k: v for k, v in call.items() if k not in ("org_id", "index_name")}
-    )
+    body = assert_sdk_accepts({k: v for k, v in call.items() if k not in ("org_id", "index_name")})
     assert body["results"][1] == {"objectId": "p1604", "grade": 2, "position": 1}
 
 
 def test_search_judgment_with_dict_grades_only_some_docs(setup: Any) -> None:
     retriever, client, docs = setup
     retriever.send_search_judgment(docs, {"p29651": 2})
-    assert client.beta.calls[0]["results"] == [
-        {"object_id": "p29651", "grade": 2, "position": 2}
-    ]
+    assert client.beta.calls[0]["results"] == [{"object_id": "p29651", "grade": 2, "position": 2}]
     assert "grade" not in client.beta.calls[0]
 
 
@@ -197,9 +193,7 @@ def test_search_judgment_unknown_id(setup: Any) -> None:
 
 def test_search_judgment_rejects_mixed_searches(setup: Any) -> None:
     retriever, _, docs = setup
-    other = Document(
-        page_content="x", metadata={**docs[0].metadata, "query_id": "other"}
-    )
+    other = Document(page_content="x", metadata={**docs[0].metadata, "query_id": "other"})
     with pytest.raises(ValueError, match="same search"):
         retriever.send_search_judgment([docs[0], other], [1, 1])
 
